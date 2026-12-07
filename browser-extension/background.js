@@ -1,2 +1,21 @@
-chrome.runtime.onMessage.addListener((message,sender)=>{if(message?.type!=='SEIF_PICTURE_OPENED'||!sender.tab?.id)return;chrome.storage.session.set({seifPictureTabId:sender.tab.id,seifPictureUrl:message.url,isShort:!!message.isShort});});
-chrome.tabs.onRemoved.addListener(async id=>{const state=await chrome.storage.session.get('seifPictureTabId');if(state.seifPictureTabId===id)chrome.storage.session.remove(['seifPictureTabId','seifPictureUrl','isShort']);});
+'use strict';
+
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== 'SEIF_PICTURE_OPENED' || !Number.isInteger(sender.tab?.id)) {
+    return;
+  }
+
+  chrome.storage.local.set({
+    seifPictureTabId: sender.tab.id,
+    seifPictureUrl: typeof message.url === 'string' ? message.url : '',
+    isShort: Boolean(message.isShort)
+  });
+});
+
+chrome.tabs.onRemoved.addListener((tabId) => {
+  chrome.storage.local.get('seifPictureTabId', (state) => {
+    if (state.seifPictureTabId === tabId) {
+      chrome.storage.local.remove(['seifPictureTabId', 'seifPictureUrl', 'isShort']);
+    }
+  });
+});
