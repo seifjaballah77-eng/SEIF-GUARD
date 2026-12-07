@@ -1,0 +1,33 @@
+name: Build SEIF PICTURE Windows ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'browser-extension/**'
+      - 'windows-helper/**'
+      - '.github/workflows/package-seif-picture.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Windows companion
+        shell: pwsh
+        run: |
+          msbuild windows-helper/SeifPictureCompanion.csproj /p:Configuration=Release /p:OutputPath=bin\Release\
+          New-Item -ItemType Directory -Force dist/SEIF-PICTURE/windows-helper | Out-Null
+          Copy-Item windows-helper/bin/Release/SEIF-PICTURE-Companion.exe dist/SEIF-PICTURE/windows-helper/
+          Copy-Item windows-helper/INSTALL-WINDOWS.txt dist/SEIF-PICTURE/
+          Copy-Item windows-helper/README.md dist/SEIF-PICTURE/windows-helper/
+          Copy-Item -Recurse browser-extension dist/SEIF-PICTURE/
+          Copy-Item README.md dist/SEIF-PICTURE/
+      - name: Create ZIP
+        shell: pwsh
+        run: Compress-Archive -Path dist/SEIF-PICTURE -DestinationPath dist/SEIF-PICTURE-Windows.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SEIF-PICTURE-Windows-ZIP
+          path: dist/SEIF-PICTURE-Windows.zip
