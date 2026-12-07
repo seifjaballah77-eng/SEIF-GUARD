@@ -24,7 +24,7 @@ jobs:
           New-Item -ItemType Directory -Force dist/SEIF-PICTURE/windows-helper | Out-Null
           Copy-Item windows-helper/bin/Release/SEIF-PICTURE-Companion.exe dist/SEIF-PICTURE/windows-helper/
           Copy-Item windows-helper/INSTALL-WINDOWS.txt dist/SEIF-PICTURE/
-          Copy-Item -Recurse browser-extension dist/SEIF-PICTURE/
+          Copy-Item browser-extension/* dist/SEIF-PICTURE/ -Recurse
           Copy-Item README.md dist/SEIF-PICTURE/
       - name: Create ZIP
         shell: pwsh
