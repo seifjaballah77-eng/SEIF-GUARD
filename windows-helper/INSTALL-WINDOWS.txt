@@ -1,0 +1,12 @@
+SEIF PICTURE — Windows companion preview
+
+1. Extract the ZIP to a normal folder.
+2. Open chrome://extensions or edge://extensions.
+3. Enable Developer mode, then Load unpacked and select the browser-extension folder.
+4. Run windows-helper/SEIF-PICTURE-Companion.exe.
+5. Open a YouTube video or Short and click the tiny SEIF button at the left edge.
+6. The tray companion watches for the browser PiP window and requests always-on-top.
+
+Right-click the tray icon to check status or exit. Closing PiP with its X closes the floating session. Return to original tab focuses the existing tab.
+
+Compatibility: .NET Framework 4.8. Windows 7 requires Service Pack 1 and .NET Framework 4.8. Preview build; browser window-title detection can vary.
